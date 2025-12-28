@@ -8,10 +8,12 @@ Worker: ```ssh -i ./worker-node_key.pem azureuser@4.216.184.31 ```
 
 ## Table of Contents:
 - [K8S INSTALLATION AND SETUP](#k8s-installation-and-setup)
-  - [Both nodes](#both-nodes)
-  - [Master Node](#master-node)
-  - [Worker Node](#worker-node)
-  - [Verification](#verification)
+- [HELM INSTALLATION AND SETUP](#helm-installation-and-setup)
+- [ISTIO INSTALLATION AND SETUP](#istio-installation-and-setup)
+- [JENKINS INSTALLATION AND SETUP](#jenkins-installation-and-setup)
+
+- [SERVICE MESH](./SERVICE_MESH.md)
+- [DEVSECOPS](./DEVSECOPS.md)
 
 ## K8S INSTALLATION AND SETUP
 
@@ -166,6 +168,19 @@ Install Istio using Helm:
 helm install istio-base istio/base -n istio-system --set defaultRevision=default --create-namespace
 ```
 
+Install Istio Discovery:
+
+```bash
+helm install istiod istio/istiod -n istio-system --wait
+```
+
+Install Istio Ingress Gateway:
+
+```bash
+kubectl create namespace istio-ingress
+helm install istio-ingress istio/gateway -n istio-ingress --wait
+```
+
 ## JENKINS INSTALLATION AND SETUP
 
 Source: [Jenkins Official Documentation](https://www.jenkins.io/doc/book/installing/kubernetes/#install-jenkins-with-helm-v3)
@@ -245,3 +260,5 @@ jsonpath="{.items[0].status.addresses[0].address}"
 NODE_IP=$(kubectl get nodes -n jenkins -o jsonpath=$jsonpath)
 echo http://$NODE_IP:$NODE_PORT/login
 ```
+
+Jenkins: http://4.216.184.31:32000/
