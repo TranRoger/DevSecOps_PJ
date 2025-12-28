@@ -8,10 +8,12 @@ Worker: ```ssh -i ./worker-node_key.pem azureuser@4.216.184.31 ```
 
 ## Table of Contents:
 - [K8S INSTALLATION AND SETUP](#k8s-installation-and-setup)
-  - [Both nodes](#both-nodes)
-  - [Master Node](#master-node)
-  - [Worker Node](#worker-node)
-  - [Verification](#verification)
+- [HELM INSTALLATION AND SETUP](#helm-installation-and-setup)
+- [ISTIO INSTALLATION AND SETUP](#istio-installation-and-setup)
+- [JENKINS INSTALLATION AND SETUP](#jenkins-installation-and-setup)
+
+- [SERVICE MESH](./SERVICE_MESH.md)
+- [DEVSECOPS](./DEVSECOPS.md)
 
 ## K8S INSTALLATION AND SETUP
 
